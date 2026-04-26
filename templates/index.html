@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nomad Eyes</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="language-overlay" id="languageOverlay">
+      <div class="language-panel">
+        <p class="eyebrow">Nomad Eyes</p>
+        <h1>Choose Language</h1>
+        <p class="language-copy">Select the recognition language before recording.</p>
+        <div class="language-grid">
+          <button class="language-button" data-language="kk">Қазақ</button>
+          <button class="language-button" data-language="ru">Русский</button>
+          <button class="language-button" data-language="en">English</button>
+        </div>
+      </div>
+    </div>
+
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Voice and Video Guide</p>
+          <h1>Nomad Eyes</h1>
+          <p class="hero-copy">
+            Browser-based guide for place videos and short AI responses.
+          </p>
+        </div>
+        <div class="hero-meta">
+          <div class="hero-line"></div>
+          <p id="currentLanguageLabel">Language: not selected</p>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <div class="main-column">
+          <section class="status-banner">
+            <div>
+              <p class="card-label">Status</p>
+              <h2 id="statusText">Choose a language to begin.</h2>
+            </div>
+            <div class="action-row">
+              <button id="recordButton" class="record-button" disabled>Record</button>
+              <button id="sendButton" class="secondary-button" disabled>Send Text</button>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h3>Type a Command</h3>
+                <p>Fallback when microphone access is unavailable</p>
+              </div>
+            </div>
+            <div class="input-wrap">
+              <textarea
+                id="commandInput"
+                rows="3"
+                placeholder="Type a place name or guide request"
+                disabled
+              ></textarea>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h3>Recognized Text</h3>
+                <p>Browser speech result</p>
+              </div>
+            </div>
+            <div class="card-body" id="recognizedText">No speech captured yet.</div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h3>Matched Topic</h3>
+                <p>Command route</p>
+              </div>
+            </div>
+            <div class="card-body" id="matchedTopic">No match yet.</div>
+          </section>
+
+          <section class="card answer-card">
+            <div class="card-head">
+              <div>
+                <h3>Answer</h3>
+                <p>System response</p>
+              </div>
+            </div>
+            <div class="card-body answer-body" id="answerText">Waiting for input.</div>
+          </section>
+        </div>
+
+        <aside class="side-column">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h3>Commands</h3>
+                <p>Shown for the selected language</p>
+              </div>
+            </div>
+            <div class="card-body" id="commandsList"></div>
+          </section>
+
+          <section class="card preview-card">
+            <div class="card-head">
+              <div>
+                <h3>Video Preview</h3>
+                <p>Inline browser playback</p>
+              </div>
+            </div>
+            <div class="video-frame">
+              <video id="videoPlayer" controls playsinline preload="metadata"></video>
+              <div id="videoPlaceholder" class="video-placeholder">No video selected.</div>
+            </div>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script>
+      window.APP_LANGUAGES = {{ languages_json | safe }};
+    </script>
+    <script src="/static/app.js"></script>
+  </body>
+  </html>
